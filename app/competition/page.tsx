@@ -34,16 +34,16 @@ const blank = (): Question => ({
   explanation: "",
 });
 async function api(path: string, body?: unknown) {
-  const response = await fetch(
-    `/api/competition/${path}`,
-    body
+  const response = await fetch(`/api/competition/${path}`, {
+    cache: "no-store",
+    ...(body
       ? {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),
         }
-      : undefined,
-  );
+      : {}),
+  });
   const data = (await response.json()) as Game & {
     error?: string;
     participantId?: string;

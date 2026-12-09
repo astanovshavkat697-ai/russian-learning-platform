@@ -25,7 +25,11 @@ type Game = {
   teacherKey: string;
   createdAt: number;
 };
-const json = (data: unknown, status = 200) => Response.json(data, { status });
+const json = (data: unknown, status = 200) =>
+  Response.json(data, {
+    status,
+    headers: { "Cache-Control": "no-store" },
+  });
 const clean = (value: unknown, max = 80) =>
   String(value ?? "")
     .trim()
