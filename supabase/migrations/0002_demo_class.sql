@@ -1,0 +1,3 @@
+-- Run after creating the teacher demo through Supabase Auth.
+-- Replace the email below only in a local, secret-aware seed script; never commit passwords.
+create or replace function public.seed_demo_class(teacher_email text) returns uuid language plpgsql security definer set search_path=public as $$ declare teacher uuid; class uuid; begin select id into teacher from profiles where email ilike teacher_email limit 1; if teacher is null then raise exception 'Teacher profile not found'; end if; insert into classrooms(teacher_id,name,code) values(teacher,'Russian 101 — Demo','RUS-101') on conflict(code) do update set name=excluded.name returning id into class; return class; end $$;
