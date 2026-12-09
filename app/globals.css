@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #fcfbfa;
+  color: #21221f;
+  font-size: 16px;
+  line-height: 1.6;
+}
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+[role="button"],
+a {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+:focus-visible {
+  outline: 3px solid #8d5c46;
+  outline-offset: 3px;
+}
+::selection {
+  background: #ffd3e0;
+  color: #21221f;
+}
+@layer components {
+  .container-app {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition duration-200 motion-reduce:transition-none;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-white hover:bg-brown active:scale-[.98];
+  }
+  .btn-secondary {
+    @apply btn border border-ink/20 bg-transparent text-ink hover:bg-ink hover:text-white active:scale-[.98];
+  }
+  .btn-soft {
+    @apply btn bg-sky/60 text-ink hover:bg-sky active:scale-[.98];
+  }
+  .input {
+    @apply min-h-12 w-full rounded-xl border border-ink/15 bg-white px-4 text-base text-ink placeholder:text-ink/40 focus:border-brown;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-bold;
+  }
+  .panel {
+    @apply rounded-3xl border border-ink/10 bg-white p-5 sm:p-7;
+  }
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[.16em] text-brown;
+  }
+  .lesson-enter {
+    animation: lesson-in 0.24s ease-out;
+  }
+}
+@keyframes lesson-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media print {
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
